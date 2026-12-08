@@ -9,6 +9,6 @@
   },
   "excludes": [],
   "plugins": [
-    "https://plugins.dprint.dev/dockerfile-0.4.1.wasm"
+    "npm:@dprint/dockerfile@0.11.0"
   ]
 }

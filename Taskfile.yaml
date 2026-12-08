@@ -9,24 +9,25 @@ vars:
 
 tasks:
   build:
-    deps:
-      - pgbouncer-build
-      - restic-build
-      - nextcloud-build
-      - restic-pg-build
+    cmds:
+      - task: pgbouncer-build
+      - task: restic-build
+      - task: nextcloud-build
+      - task: restic-pg-build
 
   publish:
-    deps:
-      - pgbouncer-publish
-      - restic-publish
-      - restic-pg-publish
-      - nextcloud-publish
+    cmds:
+      - task: pgbouncer-publish
+      - task: restic-publish
+      - task: restic-pg-publish
+      - task: nextcloud-publish
 
   pgbouncer-build:
     cmds:
       - task: build-container
         vars:
           NAME: pgbouncer
+
   pgbouncer-publish:
     deps:
       - pgbouncer-build
@@ -40,6 +41,7 @@ tasks:
       - task: build-container
         vars:
           NAME: restic
+
   restic-publish:
     deps:
       - restic-build
@@ -68,6 +70,7 @@ tasks:
       - task: build-container
         vars:
           NAME: nextcloud
+
   nextcloud-publish:
     deps:
       - nextcloud-build

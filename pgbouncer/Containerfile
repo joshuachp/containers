@@ -1,4 +1,4 @@
-FROM --platform=$TARGETPLATFORM docker.io/library/alpine:3.24.4
+FROM --platform=$TARGETPLATFORM docker.io/library/alpine:3.25.0
 
 # We need the postgres group to exist
 RUN set -eux; \
